@@ -1,0 +1,384 @@
+:root {
+  --bg: #f4f7f9;
+  --fg: #222;
+  --card: #fff;
+  --accent: #a9b388; /* Default primary color (approximate to “sunny”)*/
+}
+
+/* Back font and type */
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  height: 100%; /* Allow full-height calculations */
+}
+
+/* Weather theme */
+body[data-weather="sunny"] {
+  --bg: #fff7e6;
+  --accent: #ffb020;
+}
+body[data-weather="cloudy"] {
+  --bg: #eceff1;
+  --accent: #90a4ae;
+}
+body[data-weather="rainy"] {
+  --bg: #e3f2fd;
+  --accent: #42a5f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ========Header style========*/
+.header {
+  font-family: "Fascinate", system-ui;
+  background-color: var(--accent);
+  color: white;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ========Weather buttons  — usability styles =====  */
+#weatherControl {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 12px 0;
+}
+/* Avoid hover jank: don't change width/height on :hover
+      Give buttons a fixed hit target and use transform for feedback instead. */
+.wc-btn {
+  width: 56px; /* bigger hit target */
+  height: 56px;
+  display: inline-flex; /* center the emoji */
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease; /* smooth micro-interaction */
+}
+
+.wc-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Attribute selector: remove the space before [aria-pressed]  */
+.wc-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.wc-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* ===== Main area: two columns, stretch to fill the row height === */
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 2fr;
+  gap: 2rem;
+  align-items: stretch; /* make columns equal height */
+  padding: 2rem;
+  min-height: 0; /* prevent accidental overflow issues */
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Make each card fill its column's full height */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2; /* ensure cards paint above #fxLayer */
+  height: 100%; /* key line: fill stretched grid track */
+  min-height: 0;
+}
+
+/* //======================== Right card todo list ==================== // */
+
+/* Center all content inside the right card */
+#todoCard {
+  align-items: center; /* center horizontally */
+  text-align: center; /* headings/stats centered */
+}
+
+/* Constrain inner width so it looks tidy when centered */
+#todoForm,
+#todoList,
+#todoStats {
+  width: 100%;
+  max-width: 520px; /* adjust to taste */
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Form row centered */
+#todoForm {
+  display: flex;
+  gap: 8px;
+  justify-content: center; /* inputs + button centered */
+}
+/* theme-aware Add button in the todo form */
+#todoForm button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 92%, white 8%),
+    var(--accent)
+  );
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+#todoForm button[type="submit"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+#todoForm button[type="submit"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Basic list reset + item look */
+#todoList {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04); /* subtle fill atop the card */
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+  margin: 8px 0;
+}
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Make the checkbox larger for easier clicking (optional) */
+.todo-check {
+  transform: scale(1.2);
+}
+
+/* ======================= Hero ======================== */
+
+/* borderless inputs with a theme focus ring */
+#nameInput,
+#todoInput {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+#nameInput:focus-visible,
+#todoInput:focus-visible {
+  outline: none;
+  background: rgba(0, 0, 0, 0.03);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+/* Make the left card a vertical flex container so hero fills the rest */
+#greetingCard {
+  display: flex; /* safe to repeat */
+  flex-direction: column;
+  gap: 10px;          /* a little spacing between input and hero */
+  position: relative; /* keep it above effects if needed */
+  z-index: 2;
+}
+
+/* Let hero take all remaining height under the input area */
+#heroVisual {
+  flex: 1 1 auto; /* fill leftover vertical space */
+  min-height: 280px; /* ensure some height even with tiny screens */
+  position: relative; /* positioning context for the overlay text */
+  border-radius: 12px;
+  /* keep your existing background gradients here */
+}
+
+/* FULL overlay: encouragement fills the entire hero and centers text */
+#heroVisual #encourageText {
+  font-family: "Arizonia", cursive;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  inset: 0; /* fill the whole hero area */
+  display: flex;
+  align-items: center; /* vertical center */
+  justify-content: center; /* horizontal center */
+  text-align: center;
+
+  /* visuals */
+  margin: 0;
+  padding: 18px 22px;
+  font-size: 4rem;
+  line-height: 1.6;
+  border-radius: 12px;
+
+  /* soft card-like background that adapts for all weathers */
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+
+  z-index: 1; /* above rain/cloud/sun inside hero */
+  pointer-events: none; /* do not block clicks elsewhere */
+}
+
+/* (Optional) slight tint per weather */
+body[data-weather="sunny"] #heroVisual #encourageText {
+  background: rgba(255, 250, 230, 0.7);
+}
+body[data-weather="cloudy"] #heroVisual #encourageText {
+  background: rgba(255, 255, 255, 0.7);
+}
+body[data-weather="rainy"] #heroVisual #encourageText {
+  background: rgba(230, 245, 255, 0.7);
+}
+
+#page {
+  min-height: 100vh; /* fallback */
+  min-height: 100dvh; /* better on mobile */
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header | main | footer */
+  position: relative;
+  z-index: 1;
+}
+
+#fxLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* visual-only, never blocks clicks */
+  z-index: 2;
+}
+
+.fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+
+/* Thin vertical drops falling straight down */
+.fx-rain .drop {
+  position: absolute;
+  top: -100px; /* start above the viewport */
+  width: 2px;
+  height: 60px; /* overridden inline */
+  background: rgba(66, 165, 245, 0.45);
+  border-radius: 2px;
+  filter: blur(0.3px);
+  will-change: transform;
+  animation-name: rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rain-fall {
+  from {
+    transform: translateY(-10vh);
+  }
+  to {
+    transform: translateY(120vh);
+  } /* exit below the screen */
+}
+
+/* ===== Emoji sprites for Sunny / Cloudy ===== */
+
+/* A drifting container that moves horizontally across the screen */
+.fx-sun .sprite,
+.fx-clouds .sprite {
+  position: absolute;
+  left: -12vw; /* start off-screen on the left */
+  top: var(--top, 50vh); /* set per-node from JS */
+  will-change: transform;
+  pointer-events: none;
+  animation: drift-right var(--dur, 24s) linear infinite;
+}
+
+/* The emoji itself (inside the sprite) does the up/down bob */
+.fx-sun .emoji,
+.fx-clouds .emoji {
+  display: block;
+  font-size: var(--size, 48px); /* set per-node from JS */
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  animation: bob var(--bob, 1.8s) ease-in-out infinite alternate;
+}
+
+/* Make clouds a bit softer */
+.fx-clouds .emoji {
+  opacity: var(--opac, 0.9);
+}
+
+/* Horizontal drift across the viewport */
+@keyframes drift-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(140vw);
+  }
+}
+
+/* Gentle vertical bob */
+@keyframes bob {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Footer style */
+.footer {
+  background-color: color-mix(in srgb, var(--accent) 80%, black 20%);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 0rem;
+}

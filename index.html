@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homepage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fascinate&family=Festive&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arizonia&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- link to stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- link to scriptsheet and defer -->
+    <script src="script.js" defer></script>
+  </head>
+
+  <!-- the body style can be switched -->
+  <body data-weather="sunny">
+    <!-- siteTitle and weatherControl -->
+    <!-- Fxlayer include rainning sunny cloud -->
+    <div id="fxLayer" aria-hidden="true">
+      <div class="fx fx-sun" hidden></div>
+      <div class="fx fx-clouds" hidden></div>
+      <div class="fx fx-rain" hidden></div>
+    </div>
+
+    <!-- primary containe Header/ main / footer  -->
+    <div id="page">
+      <header class="header">
+        <h1>Daily Kickoff</h1>
+        <!-- can be clikced to interact the color and style of whole page -->
+        <div id="weatherControl" role="group" aria-label="Weather">
+          <button
+            type="button"
+            class="wc-btn"
+            data-weather="sunny"
+            aria-pressed="true"
+            title="Sunny"
+          >
+            🌞
+          </button>
+          <button
+            type="button"
+            class="wc-btn"
+            data-weather="cloudy"
+            aria-pressed="false"
+            title="Cloudy"
+          >
+            ☁️
+          </button>
+          <button
+            type="button"
+            class="wc-btn"
+            data-weather="rainy"
+            aria-pressed="false"
+            title="Rainy"
+          >
+            🌧️
+          </button>
+        </div>
+      </header>
+
+      <!-- Main for two column layout left and right -->
+      <main class="layout">
+        <!-- Left side for Greeting card and hero visual -->
+        <div class="left">
+          <section id="greetingCard" class="card">
+            <h2 id="greetingText">Hello, friend!</h2>
+
+            <!--Input the user Name  -->
+            <!-- <label for="nameInput">Your name</label> -->
+            <input
+              id="nameInput"
+              name="name"
+              autocomplete="name"
+              placeholder="Type your name"
+            />
+
+            <!-- Main visual: Later, use CSS background or switch the class name to change the image -->
+            <div id="heroVisual" aria-label="Weather visual" role="img">
+              <p id="encourageText">Let's have a great day.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right side for To do card  -->
+        <div class="right">
+          <aside id="todoCard" class="card">
+            <h2>To Do Today</h2>
+
+            <!-- to do form for input the task and submit button -->
+            <form id="todoForm" autocapitalize="off">
+              <label for="todoInput" class="sr-only">New task</label>
+              <input id="todoInput" placeholder="Add a task..." />
+              <button type="submit">Add</button>
+            </form>
+
+            <ul id="todoList" aria-live="polite">
+              <!-- JS rendering for li: checkbox + text + delete button -->
+            </ul>
+
+            <div id="todoStats">
+              <!-- haven't finish tasks -->
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <h3>Copyright 2025 by Tao Yan. All rights reserved.</h3>
+      </footer>
+    </div>
+  </body>
+</html>
